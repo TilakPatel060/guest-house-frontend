@@ -1,0 +1,80 @@
+<mat-horizontal-stepper linear>
+  <!-- Step 1: Guest House Details -->
+  <mat-step [stepControl]="detailsForm">
+    <form [formGroup]="detailsForm">
+      <ng-template matStepLabel>Guest House Details</ng-template>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Guest House Name</mat-label>
+        <input matInput formControlName="name" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Location</mat-label>
+        <mat-select formControlName="location">
+          <mat-option *ngFor="let loc of locations" [value]="loc">{{ loc }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="button-group">
+        <button mat-button matStepperNext [disabled]="!detailsForm.valid">Next</button>
+      </div>
+    </form>
+  </mat-step>
+
+  <!-- Step 2: Room & Bed Setup -->
+  <mat-step [stepControl]="configForm">
+    <form [formGroup]="configForm">
+      <ng-template matStepLabel>Room & Bed Setup</ng-template>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Number of Rooms</mat-label>
+        <input matInput type="number" formControlName="numberOfRooms" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Beds per Room</mat-label>
+        <input matInput type="number" formControlName="bedsPerRoom" />
+      </mat-form-field>
+
+      <div class="button-group">
+        <button mat-button matStepperPrevious>Back</button>
+        <button mat-raised-button color="primary" [disabled]="!configForm.valid" (click)="onSubmit()">Create</button>
+      </div>
+    </form>
+  </mat-step>
+</mat-horizontal-stepper>
+
+<!-- Guest House List -->
+<div class="guesthouse-table mt-4">
+  <h2>Existing Guest Houses</h2>
+  <table mat-table [dataSource]="guestHouses" class="mat-elevation-z8 full-width">
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Name</th>
+      <td mat-cell *matCellDef="let gh">{{ gh.name }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="location">
+      <th mat-header-cell *matHeaderCellDef>Location</th>
+      <td mat-cell *matCellDef="let gh">{{ gh.location }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let gh">{{ gh.status }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="rooms">
+      <th mat-header-cell *matHeaderCellDef>Rooms</th>
+      <td mat-cell *matCellDef="let gh">{{ gh.numberOfRooms }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="beds">
+      <th mat-header-cell *matHeaderCellDef>Beds/Room</th>
+      <td mat-cell *matCellDef="let gh">{{ gh.bedsPerRoom }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['name', 'location', 'status', 'rooms', 'beds']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['name', 'location', 'status', 'rooms', 'beds']"></tr>
+  </table>
+</div>

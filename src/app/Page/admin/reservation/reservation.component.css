@@ -1,0 +1,28 @@
+.container {
+  padding: 20px;
+}
+
+.full-width-table {
+  width: 100%;
+  margin-top: 10px;
+}
+
+
+.container {
+  padding: 20px;
+}
+
+.full-width-table {
+  width: 100%;
+  margin-top: 10px;
+}
+
+mat-form-field {
+  min-width: 180px;
+}
+
+.filter-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

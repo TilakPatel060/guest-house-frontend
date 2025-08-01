@@ -1,0 +1,40 @@
+/* Horizontal layout for filters */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+}
+
+/* Equal width for all filters */
+.filter-row mat-form-field {
+  width: 200px;
+}
+
+/* Group filter buttons */
+.filter-actions {
+  display: flex;
+  gap: 1.5rem;
+ margin-bottom: 1.5rem;
+ 
+}
+
+/* Table container scroll and spacing */
+.table-container {
+  overflow-x: auto;
+}
+
+/* Status colors */
+.text-pending {
+  color: orange;
+  font-weight: bold;
+}
+.text-approved {
+  color: green;
+  font-weight: bold;
+}
+.text-rejected {
+  color: red;
+  font-weight: bold;
+}

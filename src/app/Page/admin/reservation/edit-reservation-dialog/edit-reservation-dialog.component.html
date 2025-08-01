@@ -1,0 +1,58 @@
+<h2 mat-dialog-title>Update Reservation</h2>
+<mat-dialog-content [formGroup]="editForm">
+  <!-- Guest House -->
+  <mat-form-field appearance="fill" class="w-100 mb-2">
+    <mat-label>Guest House</mat-label>
+    <input matInput formControlName="guestHouseName" />
+  </mat-form-field>
+
+  <!-- Room Number -->
+  <mat-form-field appearance="fill" class="w-100 mb-2">
+    <mat-label>Room Number</mat-label>
+    <input matInput formControlName="roomNumber" />
+  </mat-form-field>
+
+  <!-- Bed Number -->
+  <mat-form-field appearance="fill" class="w-100 mb-2">
+    <mat-label>Bed Number</mat-label>
+    <input matInput formControlName="bedNumber" />
+  </mat-form-field>
+
+  <!-- Check-In Date -->
+  <mat-form-field appearance="fill" class="w-100 mb-2">
+    <mat-label>Check-In Date</mat-label>
+    <input matInput type="date" formControlName="checkInDate" />
+  </mat-form-field>
+
+  <!-- Check-Out Date -->
+  <mat-form-field appearance="fill" class="w-100 mb-2">
+    <mat-label>Check-Out Date</mat-label>
+    <input matInput type="date" formControlName="checkoutDate" />
+  </mat-form-field>
+
+  <!-- Location -->
+  <mat-form-field appearance="fill" class="w-100 mb-2">
+    <mat-label>Location</mat-label>
+    <input matInput formControlName="location" />
+  </mat-form-field>
+
+  <!-- Purpose -->
+  <mat-form-field appearance="fill" class="w-100 mb-2">
+    <mat-label>Purpose</mat-label>
+    <input matInput formControlName="purpose" />
+  </mat-form-field>
+
+  <!-- Gender -->
+  <mat-form-field appearance="fill" class="w-100 mb-2">
+    <mat-label>Gender</mat-label>
+    <mat-select formControlName="gender">
+      <mat-option [value]="0">Male</mat-option>
+      <mat-option [value]="1">Female</mat-option>
+    </mat-select>
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-raised-button color="primary" (click)="submit()">Update</button>
+</mat-dialog-actions>

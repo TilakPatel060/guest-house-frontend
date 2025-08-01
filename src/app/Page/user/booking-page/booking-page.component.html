@@ -1,0 +1,93 @@
+<div class="booking-wrapper">
+  <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()" class="booking-form">
+
+    <div class="form-grid">
+
+      <!-- Check-in Date -->
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Check-in Date</mat-label>
+        <input matInput [matDatepicker]="checkInPicker" formControlName="checkInDate">
+        <mat-datepicker-toggle matSuffix [for]="checkInPicker"></mat-datepicker-toggle>
+        <mat-datepicker #checkInPicker></mat-datepicker>
+        <mat-error *ngIf="bookingForm.get('checkInDate')?.hasError('required')">Check-in Date is required</mat-error>
+      </mat-form-field>
+
+      <!-- Check-out Date -->
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Check-out Date</mat-label>
+        <input matInput [matDatepicker]="checkOutPicker" formControlName="checkOutDate">
+        <mat-datepicker-toggle matSuffix [for]="checkOutPicker"></mat-datepicker-toggle>
+        <mat-datepicker #checkOutPicker></mat-datepicker>
+        <mat-error *ngIf="bookingForm.get('checkOutDate')?.hasError('required')">Check-out Date is required</mat-error>
+      </mat-form-field>
+
+      <!-- Guest House Dropdown -->
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Guest House</mat-label>
+        <mat-select formControlName="guestHouseId" (selectionChange)="onGuestHouseChange($event.value)">
+          <mat-option *ngFor="let gh of guestHouses" [value]="gh.id">{{ gh.name }}</mat-option>
+        </mat-select>
+        <mat-error *ngIf="bookingForm.get('guestHouseId')?.hasError('required')">Guest House is required</mat-error>
+      </mat-form-field>
+
+      <!-- Location (Auto-filled) -->
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Location</mat-label>
+        <input matInput formControlName="location" readonly>
+      </mat-form-field>
+
+      <!-- Room No Dropdown -->
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Room No</mat-label>
+        <mat-select formControlName="roomId" (selectionChange)="onRoomChange($event.value)">
+          <mat-option *ngFor="let room of rooms" [value]="room.roomID">
+            {{ room.roomNumber }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="bookingForm.get('roomId')?.hasError('required')">Room is required</mat-error>
+      </mat-form-field>
+
+      <!-- Bed No Dropdown -->
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Bed No</mat-label>
+        <mat-select formControlName="bedId">
+          <mat-option *ngFor="let bed of beds" [value]="bed.bedID">
+            Bed {{ bed.bedNumber }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="bookingForm.get('bedId')?.hasError('required')">Bed is required</mat-error>
+      </mat-form-field>
+
+      <!-- Gender Dropdown -->
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Gender</mat-label>
+        <mat-select formControlName="gender">
+          <mat-option [value]="0">Male</mat-option>
+          <mat-option [value]="1">Female</mat-option>
+          <mat-option [value]="2">Other</mat-option>
+        </mat-select>
+        <mat-error *ngIf="bookingForm.get('gender')?.hasError('required')">Gender is required</mat-error>
+      </mat-form-field>
+
+      <!-- Purpose -->
+      <mat-form-field appearance="outline" class="form-field full-width">
+        <mat-label>Purpose</mat-label>
+        <textarea matInput formControlName="purpose"></textarea>
+      </mat-form-field>
+
+    </div>
+
+    <mat-checkbox formControlName="acceptTerms">
+  I accept the <a href="#" target="_blank">terms and conditions</a>
+</mat-checkbox>
+<mat-error *ngIf="bookingForm.get('acceptTerms')?.hasError('required') && bookingForm.get('acceptTerms')?.touched">
+  You must accept the terms and conditions
+</mat-error>
+
+    <!-- Submit Button -->
+    <div class="submit-button">
+      <button mat-raised-button color="primary" type="submit">Submit</button>
+    </div>
+
+  </form>
+</div>

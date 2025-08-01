@@ -1,0 +1,102 @@
+/* General Layout */
+.full-width {
+  width: 100%;
+}
+
+.mt-4 {
+  margin-top: 2rem;
+}
+
+/* Form Fields */
+.mat-form-field {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+/* Stepper Label */
+::ng-deep .mat-step-label {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #2d3436;
+}
+
+/* Buttons */
+.button-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+button[mat-button],
+button[mat-raised-button] {
+  font-weight: 500;
+  padding: 6px 16px;
+  border-radius: 4px;
+}
+
+/* Table Styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.mat-header-cell, .mat-cell {
+  padding: 12px;
+  text-align: left;
+  font-size: 0.95rem;
+  color: #2c3e50;
+}
+
+.mat-header-cell {
+  background-color: #f0f0f0;
+  font-weight: bold;
+  border-bottom: 2px solid #dcdcdc;
+}
+
+.mat-cell {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* Title */
+.guesthouse-table h2 {
+  font-size: 1.5rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  border-left: 4px solid #2980b9;
+  padding-left: 12px;
+}
+
+/* Stepper customization */
+::ng-deep .mat-horizontal-stepper-header {
+  background-color: #f8f9fa;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+::ng-deep .mat-step-header .mat-step-icon {
+  background-color: #2980b9;
+  color: #fff;
+}
+
+::ng-deep .mat-step-header.mat-active .mat-step-icon {
+  background-color: #1abc9c;
+}
+
+::ng-deep .mat-horizontal-stepper .mat-step-header:not(:last-child)::after {
+  border-top: 2px solid #d0d0d0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .button-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  button[mat-button],
+  button[mat-raised-button] {
+    width: 100%;
+  }
+}

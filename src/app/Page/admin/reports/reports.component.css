@@ -1,0 +1,21 @@
+.container {
+  padding: 1rem;
+}
+
+.mat-form-field {
+  width: 100%;
+  margin-right: 8px;
+}
+
+.text-success {
+  color: green;
+  font-weight: 600;
+}
+.text-danger {
+  color: red;
+  font-weight: 600;
+}
+.text-warning {
+  color: orange;
+  font-weight: 600;
+}

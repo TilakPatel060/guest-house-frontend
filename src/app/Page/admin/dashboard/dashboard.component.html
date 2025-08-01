@@ -1,0 +1,65 @@
+<div class="dashboard-container">
+  <section class="stats-section">
+    <div class="stat-card" *ngFor="let stat of stats">
+      <div class="stat-top">
+        <div class="stat-title">{{ stat.label }}</div>
+        <div class="stat-date">{{ currentDate }}</div>
+      </div>
+      <div class="stat-bottom">
+        <div class="stat-value">{{ stat.value }}</div>
+        <mat-icon class="stat-icon">{{ stat.icon }}</mat-icon>
+      </div>
+    </div>
+  </section>
+
+  <mat-card class="bed-overview">
+    <div class="bed-header">
+      <div class="bed-info">
+        <h2>Bed Statistics</h2>
+        <small>
+          Period:
+          <ng-container *ngIf="bedStatsDisplayLabel; else defaultDate">
+            {{ bedStatsDisplayLabel }}
+          </ng-container>
+          <ng-template #defaultDate>Today ({{ currentDate }})</ng-template>
+        </small>
+      </div>
+
+      <mat-form-field appearance="fill" class="date-picker">
+        <mat-label>Select Date Range</mat-label>
+        <mat-date-range-input [formGroup]="bedStatsRangeGroup" [rangePicker]="picker">
+          <input matStartDate formControlName="start" placeholder="Start date" />
+          <input matEndDate formControlName="end" placeholder="End date" />
+        </mat-date-range-input>
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-date-range-picker #picker></mat-date-range-picker>
+      </mat-form-field>
+
+      <button mat-mini-fab color="accent" (click)="resetDateRange()" aria-label="Reset">
+        <mat-icon>restart_alt</mat-icon>
+      </button>
+    </div>
+
+    <div class="bed-stats-wrapper">
+      <div class="bed-card available">
+        <h4>Available</h4>
+        <span>{{ bedStats.availableBeds }}</span>
+      </div>
+
+      <div class="bed-card occupied">
+        <h4>Occupied</h4>
+        <span>{{ bedStats.occupiedBeds }}</span>
+      </div>
+
+      <div class="bed-card checkins">
+        <h4>Check-ins</h4>
+        <span>{{ bedStats.checkIns }}</span>
+      </div>
+
+      <div class="bed-card nights">
+        <h4>Total Nights</h4>
+        <span>{{ bedStats.totalNights }}</span>
+      </div>
+    </div>
+  </mat-card>
+</div>

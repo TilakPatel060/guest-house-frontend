@@ -1,0 +1,18 @@
+<div class="user-layout">
+
+  <app-user-nevigation class="sidebar"></app-user-nevigation>
+
+  <div class="main-content">
+
+    <mat-toolbar color="primary" class="topbar">
+      <span><h1>🏠 Guest House Booking System</h1></span>
+      <span class="spacer"></span>
+      <span style="margin-right: 16px;">👤 {{ loggedInUserName }}</span>
+    </mat-toolbar>
+
+    <div class="user-content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </div>
+</div>
